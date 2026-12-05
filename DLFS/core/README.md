@@ -15,7 +15,9 @@ Insert more details..maybe redo this section
 ## Neuron
 The neuron is the atomic unit of the neural network. Each neuron is a linear combination of the inputs with an added bias. To achieve nonlinear approximations, an "activation function" is typically used on the output of the linear combination. The following figure shows the architecture of a single neuron.
 
-Insert neuron image...
+<p align="center">
+  <img src="figs/Neuron.PNG" alt="Neuron Diagram" width="500">
+</p>
 
 Each neuron has a set of weights, equal to the dimension of the input. For example, if an input vector has 3 features, $x_1$, $x_2$, and $x_3$, then the neuron will have 3 weights, $w_1$, $w_2$, and $w_3$. Each weight is multiplied by the corresponding input element, summed and a bias, $b$, is added. The linear portion of the neuron can be represented in matrix notation as:
 
