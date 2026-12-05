@@ -38,7 +38,9 @@ $$
 ## Layer
 If a neuron is the atomic unit of the neural network, then a layer is just a stack of neurons. It takes inputs from the previous layer and passes its outputs to the next.
 
-Insert layer image...
+<p align="center">
+  <img src="figs/Layer.PNG" alt="Neuron Diagram" width="500">
+</p>
 
 The figure above shows what is referred to as a "fully-connected layer" - this means every input coming from the previous layer is fed into every neuron in the current layer. Rather than looping over each neuron in the layer and calculating its activation, it is more convenient instead to leverage the speed of matrix multiplication. For this reason, the concept of an individual neuron, while helpful to understand, is not actually implemented in the core library. Only the layer, which parallelizes the individual neuron computations, is implemented. Each input (scalar output of the previous layer) is stacked horizontally, while the weights and biases from each neuron of the current layer are also stacked horizontally.
 
@@ -69,7 +71,9 @@ $$
 ## Multi-Layer Perceptron
 A multi-layer perceptron is just a series of layers, one after another. The first is called the input layer and the last is called the output layer. Each internal layer is called hidden. Each layer can have different numbers of neurons from the layers before and after it. An example of a multi-layer perceptron is shown below.
 
-Insert MLP figure...
+<p align="center">
+  <img src="figs/MLP.PNG" alt="Neuron Diagram" width="500">
+</p>
 
 With the bulk of the complexity baked into the vectorized operations of the layer, the multi-layer perceptron implementation is very simple. The user must only specify the input dimension and the output dimension of each layer. At training and inference time, each layer is iterated over from start to finish, efficiently feeding the batched input data from the beginning of the network to the end.
 
