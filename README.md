@@ -32,3 +32,18 @@ python -m examples.linear_regression
 While this repository is very helpful in building foundational knowledge, modern deep-learning research leverages popular frameworks such as [Pytorch](https://pytorch.org/) or [TensorFlow](https://www.tensorflow.org/) (among many other excellent options). My goal with this project is not to re-invent the wheel - it is to build the basics from scratch, gain a deeper understanding of how these packages operate under the hood, and compare my approaches with the top frameworks to find areas for optimization or improvement. Once this goal has been achieved, any further deep-learning research can and should leverage these rich resources.
 
 The goal is to implement every example both from-scratch and using a Pytorch implementation on the same data, comparing accuracy of the results, speed of training and runtime inference and identifying ways to improve my solutions.
+
+## Roadmap
+The following list contains the list of outstanding items to include when building out this repository. It is loosely ordered, though implementation may follow in a different sequence.
+
+# Core Features
+- Convolutional Layers
+- Pooling Layers
+- Residual Connections
+- Regularization
+- Transformers (tokenization, embedding, encodings, attention, etc.)
+
+# Examples
+- MNIST Dataset for Image Classification using Linear Models and CNN Architectures
+- Mini-Shakespeare Dataset for Transformer Validation
+- Pytorch Parallel Implementations for Comparison
