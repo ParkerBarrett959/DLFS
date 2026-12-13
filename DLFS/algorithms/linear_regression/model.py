@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import List
 import numpy as np
-from DLFS.core import Tensor, MLP, Model
+from DLFS.core import Tensor, Activation, MLP, Model
 
 
 class LinearRegression(Model):
@@ -11,7 +11,7 @@ class LinearRegression(Model):
         super().__init__()
 
         # initialize a linear MLP
-        self.mlp = MLP(nin, nouts, nonlin=False)
+        self.mlp = MLP(nin, nouts, activations=[Activation.NONE])
 
     def forward(self, X: Tensor) -> Tensor:
         """Execute a forward pass of the model"""

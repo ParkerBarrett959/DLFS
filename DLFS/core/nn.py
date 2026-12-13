@@ -1,19 +1,35 @@
+from enum import Enum
+from typing import assert_never
 import numpy as np
 from .engine import Tensor
 
 
-class Layer:
-    """Representation of a neural net layer. Each column of W represents weights of a single neuron and each column of B represents the bias of a single neuron. Currently the layer always applies a relu activation function."""
+class Activation(Enum):
+    NONE = 1
+    RELU = 2
+    SOFTMAX = 3
 
-    def __init__(self, nin: int, nout: int, nonlin: bool = True):
+
+class Layer:
+    """Representation of a neural net layer. Each column of W represents weights of a single neuron and each column of B represents the bias of a single neuron."""
+
+    def __init__(self, nin: int, nout: int, activation: Activation = Activation.NONE):
         # random initial weights and zero bias
         self.W = Tensor(np.random.randn(nin, nout) * np.sqrt(2.0 / nin))
         self.b = Tensor(np.zeros((1, nout)))
-        self.nonlin = nonlin
+        self.activation = activation
 
     def forward(self, X: Tensor) -> Tensor:
         out = X @ self.W + self.b
-        return out.relu() if self.nonlin else out
+        match self.activation:
+            case Activation.NONE:
+                return out
+            case Activation.RELU:
+                return out.relu()
+            case Activation.SOFTMAX:
+                return out.exp() / (out.exp()).sum()
+            case _ as unreachable:
+                assert_never(unreachable)
 
     def parameters(self):
         return [self.W, self.b]
@@ -22,11 +38,11 @@ class Layer:
 class MLP:
     """Representation of a multi-layer perceptron"""
 
-    def __init__(self, nin: int, nouts: list[int], nonlin: bool = True):
+    def __init__(self, nin: int, nouts: list[int], activations: list[Activation]):
         """nouts is the output of each layer from input to output"""
         sz = [nin] + nouts
         self.layers = [
-            Layer(sz[i], sz[i + 1], nonlin=(i < len(nouts) - 1 or nonlin))
+            Layer(sz[i], sz[i + 1], activation=(activations[i + 1], Activation.NONE))
             for i in range(len(nouts))
         ]
 
