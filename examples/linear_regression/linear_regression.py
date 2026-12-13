@@ -4,6 +4,10 @@ from DLFS.algorithms.linear_regression import train
 
 from sklearn.model_selection import train_test_split
 
+# True weights and biases
+w_true = np.array([150.0, 20000.0])
+b_true = 30000.0
+
 
 def create_synthetic_dataset():
     # Generate synthetic feature data - this model takes house square footage and bedroom size and predicts price.
@@ -12,67 +16,66 @@ def create_synthetic_dataset():
     bedrooms = np.random.normal(loc=3.0, scale=1.0, size=sample_size)
     X = np.column_stack((square_footage, bedrooms))
 
-    # Generate true weights and bias
-    w_true = np.array([150.0, 20000.0])
-    b_true = 30000.0
-
     # Generate training data noise
     noise = np.random.normal(loc=0, scale=15000.0, size=sample_size)
 
     # Generate synthetic output data (home price)
     y = X @ w_true + b_true + noise
-    return X, y
+
+    # Split intro train and test sets
+    X_train, X_test, y_train, y_test = train_test_split(
+        X, y, test_size=0.2, random_state=42
+    )
+    return X_train, X_test, y_train, y_test
 
 
 def main():
-    # Generate synthetic dataset
-    X, y = create_synthetic_dataset()
+    # Generate synthetic training and test datasets
+    X_train, X_test, y_train, y_test = create_synthetic_dataset()
 
-    # Standardize features for stability
-    X_mean = X.mean(axis=0)
-    X_std = X.std(axis=0)
-    X_standardized = (X - X_mean) / X_std
+    # Calculate scaling parameters on training data
+    X_mean, X_std = X_train.mean(axis=0), X_train.std(axis=0)
+    y_mean, y_std = y_train.mean(), y_train.std()
 
-    # Standardize outputs for stability
-    y_mean = y.mean()
-    y_std = y.std()
-    y_standardized = (y - y_mean) / y_std
-
-    # Split standardized data into training and test groups
-    X_train, X_test, y_train, y_test = train_test_split(
-        X_standardized,
-        y_standardized,
-        test_size=0.2,
-        random_state=42,
-        stratify=y_standardized,
-    )
+    # Scale training data
+    X_train_scaled = (X_train - X_mean) / X_std
+    y_train_scaled = (y_train - y_mean) / y_std
 
     # Train the model using DLFS infra
     model_dlfs, trainer_dlfs = train(
-        X=Tensor(X_train),
-        y=Tensor(y_train),
+        X=Tensor(X_train_scaled),
+        y=Tensor(y_train_scaled),
         epochs=100,
         batch_size=32,
         learning_rate=0.001,
     )
 
+    # get weightds and biases from model in non-scaled units
+    layer = model_dlfs.mlp.layers[0]
+    weights_dlfs = layer.W.data.squeeze() * y_std / X_std
+    bias_dlfs = y_mean + y_std * layer.b.data[0, 0] - np.sum(weights_dlfs * X_mean)
+
     # Train the Model using Pytorch infra
     # TODO...
 
-    # DLFS prediction and convert back to original units
-    predictions_standardized_dlfs = model_dlfs.forward(Tensor(X_test))
-    predictions_dlfs = predictions_standardized_dlfs * y_std + y_mean
+    # DLFS scaled test prediction and convert back to original units
+    X_test_scaled = (X_test - X_mean) / X_std
+    predictions_dlfs_scaled = model_dlfs.forward(Tensor(X_test_scaled))
+    predictions_dlfs = predictions_dlfs_scaled * y_std + y_mean
 
     # Pytorch prediction and convert back to original units
     # TODO...
 
     # Evaluations
-    mse_dlfs = np.mean((predictions_standardized_dlfs.data - y_test.data) ** 2)
+    mse_dlfs = np.mean((predictions_dlfs.data - y_test.data) ** 2)
 
     # Results
     print("\nTraining results:")
-    print(f"DLFS MSE: {mse_dlfs}")
-    # TODO...more metrics
+    print(f"True weights: {w_true}")
+    print(f"True bias: {b_true}")
+    print(f"DLFS weights: {weights_dlfs}")
+    print(f"DLFS bias: {bias_dlfs}")
+    # TODO...weights and bias of Pytorch model...
 
 
 if __name__ == "__main__":
