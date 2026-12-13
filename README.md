@@ -36,14 +36,18 @@ The goal is to implement every example both from-scratch and using a Pytorch imp
 ## Roadmap
 The following list contains the list of outstanding items to include when building out this repository. It is loosely ordered, though implementation may follow in a different sequence.
 
-# Core Features
+### Core Features
 - Convolutional Layers
 - Pooling Layers
 - Residual Connections
 - Regularization
 - Transformers (tokenization, embedding, encodings, attention, etc.)
 
-# Examples
+### Examples
 - MNIST Dataset for Image Classification using Linear Models and CNN Architectures
 - Mini-Shakespeare Dataset for Transformer Validation
 - Pytorch Parallel Implementations for Comparison
+
+### Documentation
+- Core library documentation including writeups of neural net architectures, forward pass, loss functions, backpropagation, convolutional layers, tranformers, etc.
+- Writeups of example problems including tabulated results and comparisons against Pytorch implementations
