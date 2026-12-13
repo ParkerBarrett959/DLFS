@@ -1,6 +1,8 @@
 import numpy as np
+import torch
 from DLFS.core import Tensor
-from DLFS.algorithms.linear_regression import train
+from DLFS.algorithms.linear_regression import train as train_dlfs
+from pytorch import train as train_pytorch
 
 from sklearn.model_selection import train_test_split
 
@@ -42,7 +44,7 @@ def main():
     y_train_scaled = (y_train - y_mean) / y_std
 
     # Train the model using DLFS infra
-    model_dlfs, trainer_dlfs = train(
+    model_dlfs, trainer_dlfs = train_dlfs(
         X=Tensor(X_train_scaled),
         y=Tensor(y_train_scaled),
         epochs=100,
@@ -55,8 +57,14 @@ def main():
     weights_dlfs = layer.W.data.squeeze() * y_std / X_std
     bias_dlfs = y_mean + y_std * layer.b.data[0, 0] - np.sum(weights_dlfs * X_mean)
 
-    # Train the Model using Pytorch infra
-    # TODO...
+    # Train the model using PyTorch infra
+    model_pytorch, trainer_pytorch = train_pytorch(
+        X=X_train_scaled,
+        y=y_train_scaled,
+        epochs=100,
+        batch_size=32,
+        learning_rate=0.001,
+    )
 
     # DLFS scaled test prediction and convert back to original units
     X_test_scaled = (X_test - X_mean) / X_std
@@ -64,10 +72,20 @@ def main():
     predictions_dlfs = predictions_dlfs_scaled * y_std + y_mean
 
     # Pytorch prediction and convert back to original units
-    # TODO...
+    X_test_pytorch = torch.as_tensor(X_test_scaled, dtype=torch.float32)
+    with torch.no_grad():
+        predictions_pytorch_scaled = model_pytorch(X_test_pytorch).squeeze().numpy()
+    predictions_pytorch = predictions_pytorch_scaled * y_std + y_mean
 
     # Evaluations
-    mse_dlfs = np.mean((predictions_dlfs.data - y_test.data) ** 2)
+    mse_dlfs = np.mean((predictions_dlfs.data.squeeze() - y_test) ** 2)
+    mse_pytorch = np.mean((predictions_pytorch - y_test) ** 2)
+    weights_pytorch = model_pytorch.weights.detach().numpy().squeeze() * y_std / X_std
+    bias_pytorch = (
+        y_mean
+        + y_std * model_pytorch.bias.detach().numpy()[0]
+        - np.sum(weights_pytorch * X_mean)
+    )
 
     # Results
     print("\nTraining results:")
@@ -75,7 +93,10 @@ def main():
     print(f"True bias: {b_true}")
     print(f"DLFS weights: {weights_dlfs}")
     print(f"DLFS bias: {bias_dlfs}")
-    # TODO...weights and bias of Pytorch model...
+    print(f"DLFS test MSE: {mse_dlfs:.2f}")
+    print(f"PyTorch weights: {weights_pytorch}")
+    print(f"PyTorch bias: {bias_pytorch}")
+    print(f"PyTorch test MSE: {mse_pytorch:.2f}")
 
 
 if __name__ == "__main__":
