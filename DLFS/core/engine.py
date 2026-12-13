@@ -176,11 +176,11 @@ class Tensor:
         return out
 
     def exp(self) -> "Tensor":
-        out = Tensor(np.exp(self.data))
+        out = Tensor(np.exp(self.data), (self,))
 
         # set backward pas function
         def _backward():
-            self.grad += np.exp(out.grad)
+            self.grad += out.grad * out.data
 
         out._backward = _backward
         return out

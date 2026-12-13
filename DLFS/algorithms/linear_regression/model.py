@@ -7,11 +7,14 @@ from DLFS.core import Tensor, Activation, MLP, Model
 class LinearRegression(Model):
     """Linear regression model"""
 
-    def __init__(self, nin: int, nouts: list[int]):
+    def __init__(self, nin: int, nouts: list[int], activations: list[Activation]):
         super().__init__()
 
         # initialize a linear MLP
-        self.mlp = MLP(nin, nouts, activations=[Activation.NONE])
+        assert len(nouts) == len(
+            activations
+        ), f"Expected layer outputs to equal activation count."
+        self.mlp = MLP(nin, nouts, activations=activations)
 
     def forward(self, X: Tensor) -> Tensor:
         """Execute a forward pass of the model"""

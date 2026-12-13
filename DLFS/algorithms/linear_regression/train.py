@@ -1,6 +1,6 @@
 from typing import List
 import numpy as np
-from DLFS.core import Trainer, DataLoader, Tensor
+from DLFS.core import Trainer, DataLoader, Tensor, Activation
 from .model import LinearRegression
 from .loss import MSELoss
 from .optimizer import SGD
@@ -25,7 +25,7 @@ def train(
     train_loader = DataLoader(dataset=dataset, batch_size=batch_size, shuffle=shuffle)
 
     # model
-    model = LinearRegression(nin=X.shape[1], nouts=[1])
+    model = LinearRegression(nin=X.shape[1], nouts=[1], activations=[Activation.NONE])
 
     # loss
     criterion = MSELoss()

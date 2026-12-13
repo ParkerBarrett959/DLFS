@@ -40,9 +40,13 @@ class MLP:
 
     def __init__(self, nin: int, nouts: list[int], activations: list[Activation]):
         """nouts is the output of each layer from input to output"""
+        assert len(nouts) == len(
+            activations
+        ), f"Expected activation count to equal layers"
+
         sz = [nin] + nouts
         self.layers = [
-            Layer(sz[i], sz[i + 1], activation=(activations[i + 1], Activation.NONE))
+            Layer(sz[i], sz[i + 1], activation=(activations[i], Activation.NONE))
             for i in range(len(nouts))
         ]
 
