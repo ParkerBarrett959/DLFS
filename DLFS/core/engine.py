@@ -175,6 +175,16 @@ class Tensor:
         out._backward = _backward
         return out
 
+    def exp(self) -> "Tensor":
+        out = Tensor(np.exp(self.data))
+
+        # set backward pas function
+        def _backward():
+            self.grad += np.exp(out.grad)
+
+        out._backward = _backward
+        return out
+
     def backward(self) -> None:
         """Build topographic list of all nodes in computation graph"""
         topo = []
