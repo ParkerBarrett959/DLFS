@@ -40,7 +40,7 @@ The following list contains the list of outstanding items to include when buildi
 - Convolutional Layers
 - Pooling Layers
 - Residual Connections
-- Regularization
+- Regularization/Dropout
 - Transformers (tokenization, embedding, encodings, attention, etc.)
 
 ### Examples
