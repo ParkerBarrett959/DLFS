@@ -16,6 +16,8 @@
           ps.numpy
           ps.pytest
           ps.black
+          ps.torch
+          ps.scikit-learn
         ]);
       in
       {
