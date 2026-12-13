@@ -45,7 +45,7 @@ def train(
         batch_size=batch_size,
         shuffle=shuffle,
     )
-    model = LinearRegression(n_features=features.shape[1])
+    model = LinearRegression(n_in=features.shape[1])
     criterion = nn.MSELoss()
     optimizer = torch.optim.SGD(model.parameters(), lr=learning_rate)
     trainer = Trainer(model=model, criterion=criterion, optimizer=optimizer)

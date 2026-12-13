@@ -27,7 +27,7 @@ class Layer:
             case Activation.RELU:
                 return out.relu()
             case Activation.SOFTMAX:
-                return out.exp() / (out.exp()).sum()
+                return out.softmax()
             case _ as unreachable:
                 assert_never(unreachable)
 
@@ -46,7 +46,7 @@ class MLP:
 
         sz = [nin] + nouts
         self.layers = [
-            Layer(sz[i], sz[i + 1], activation=(activations[i], Activation.NONE))
+            Layer(sz[i], sz[i + 1], activation=activations[i])
             for i in range(len(nouts))
         ]
 

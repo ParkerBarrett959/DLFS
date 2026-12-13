@@ -175,12 +175,16 @@ class Tensor:
         out._backward = _backward
         return out
 
-    def exp(self) -> "Tensor":
-        out = Tensor(np.exp(self.data), (self,))
+    def softmax(self, axis: int = -1) -> "Tensor":
+        shifted = self.data - np.max(self.data, axis=axis, keepdims=True)
+        exponentials = np.exp(shifted)
+        probabilities = exponentials / np.sum(exponentials, axis=axis, keepdims=True)
+        out = Tensor(probabilities, (self,))
 
         # set backward pas function
         def _backward():
-            self.grad += out.grad * out.data
+            weighted_grad = np.sum(out.grad * out.data, axis=axis, keepdims=True)
+            self.grad += out.data * (out.grad - weighted_grad)
 
         out._backward = _backward
         return out
