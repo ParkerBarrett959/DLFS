@@ -7,11 +7,11 @@ from .trainer import Trainer
 
 
 class LinearRegression(nn.Module):
-    """Linear regression with parameters and forward pass defined directly."""
+    """Linear regression model built with Pytorch primitives"""
 
-    def __init__(self, n_features: int):
+    def __init__(self, n_in: int):
         super().__init__()
-        self.weights = nn.Parameter(torch.zeros(n_features, 1))
+        self.weights = nn.Parameter(torch.zeros(n_in, 1))
         self.bias = nn.Parameter(torch.zeros(1))
 
     def forward(self, features: torch.Tensor) -> torch.Tensor:

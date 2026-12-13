@@ -78,8 +78,8 @@ def main():
     predictions_pytorch = predictions_pytorch_scaled * y_std + y_mean
 
     # Evaluations
-    mse_dlfs = np.mean((predictions_dlfs.data.squeeze() - y_test) ** 2)
-    mse_pytorch = np.mean((predictions_pytorch - y_test) ** 2)
+    rmse_dlfs = np.sqrt(np.mean((predictions_dlfs.data.squeeze() - y_test) ** 2))
+    rmse_pytorch = np.sqrt(np.mean((predictions_pytorch - y_test) ** 2))
     weights_pytorch = model_pytorch.weights.detach().numpy().squeeze() * y_std / X_std
     bias_pytorch = (
         y_mean
@@ -89,14 +89,18 @@ def main():
 
     # Results
     print("\nTraining results:")
+    print("-------------------")
     print(f"True weights: {w_true}")
     print(f"True bias: {b_true}")
+    print("-------------------")
     print(f"DLFS weights: {weights_dlfs}")
     print(f"DLFS bias: {bias_dlfs}")
-    print(f"DLFS test MSE: {mse_dlfs:.2f}")
+    print(f"DLFS test RMSE: {rmse_dlfs:.2f}")
+    print("-------------------")
     print(f"PyTorch weights: {weights_pytorch}")
     print(f"PyTorch bias: {bias_pytorch}")
-    print(f"PyTorch test MSE: {mse_pytorch:.2f}")
+    print(f"PyTorch test RMSE: {rmse_pytorch:.2f}")
+    print("-------------------")
 
 
 if __name__ == "__main__":
