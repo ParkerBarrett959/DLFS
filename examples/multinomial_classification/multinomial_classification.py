@@ -44,6 +44,7 @@ def main():
 
     # Calculate scaling parameters on training data
     X_mean, X_std = X_train.mean(axis=0), X_train.std(axis=0)
+    X_std[X_std == 0] = 1
     y_mean, y_std = y_train.mean(), y_train.std()
 
     # Scale training data
