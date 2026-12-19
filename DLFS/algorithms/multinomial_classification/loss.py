@@ -15,4 +15,4 @@ class CrossEntropyLoss(Loss):
         self.y_true = y_true
         if y_true.shape != y_pred.shape:
             y_true = Tensor(y_true.data.reshape(y_pred.shape))
-        return -y_true.dot(y_pred.log())
+        return ((y_true * y_pred.log()).sum() * -1.0) / y_pred.shape[0]
