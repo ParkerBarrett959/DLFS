@@ -165,6 +165,32 @@ class Tensor:
 
         return out
 
+    def log(self) -> "Tensor":
+        out = Tensor(np.log(self.data), (self,))
+
+        # set backward pass function
+        def _backward():
+            self.grad += out.grad / self.data
+
+        out._backward = _backward
+        return out
+
+    def dot(self, other: "Tensor") -> "Tensor":
+        if self.data.ndim != 1 or other.data.ndim != 1:
+            raise ValueError("dot() expects 1D tensors")
+        if self.shape != other.shape:
+            raise ValueError("dot() expects tensor sizes to match")
+
+        out = Tensor(np.array(np.dot(self.data, other.data)), (self, other))
+
+        # set backward pass function
+        def _backward():
+            self.grad += out.grad * other.data
+            other.grad += out.grad * self.data
+
+        out._backward = _backward
+        return out
+
     def relu(self) -> "Tensor":
         out = Tensor(np.maximum(0, self.data), (self,))
 
