@@ -14,6 +14,7 @@
         # Define Python and its required packages
         pythonEnv = pkgs.python3.withPackages (ps: [
           ps.numpy
+	  ps.pandas
           ps.pytest
           ps.black
           ps.torch
