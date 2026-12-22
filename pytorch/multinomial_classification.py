@@ -11,7 +11,7 @@ class MultinomialClassification(nn.Module):
 
     def __init__(self, n_in: int):
         super().__init__()
-        self.net = np.Sequential(
+        self.net = nn.Sequential(
             nn.Linear(n_in, 128),
             nn.ReLU(),
             nn.Linear(128, 64),
