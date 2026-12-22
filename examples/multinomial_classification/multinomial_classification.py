@@ -96,7 +96,7 @@ def main():
     )"""
 
     # Results
-    print("\nTraining results:")
+    print("\nTest results:")
     print("-------------------")
     print(f"DLFS Classification Accuracy: {classification_accuracy_dlfs:.2%}")
     print("-------------------")
