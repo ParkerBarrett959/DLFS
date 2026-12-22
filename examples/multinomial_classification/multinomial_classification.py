@@ -66,41 +66,36 @@ def main():
     )
 
     # Train the model using PyTorch infra
-    """model_pytorch, trainer_pytorch = train_pytorch(
+    model_pytorch, trainer_pytorch = train_pytorch(
         X=X_train_scaled,
         y=y_train_scaled,
-        epochs=100,
+        epochs=20,
         batch_size=32,
-        learning_rate=0.001,
-    )"""
+        learning_rate=0.01,
+    )
 
     # DLFS test predictions
     predictions_dlfs = model_dlfs.forward(Tensor(X_test_scaled))
 
     # Pytorch prediction and convert back to original units
-    """X_test_pytorch = torch.as_tensor(X_test_scaled, dtype=torch.float32)
+    X_test_pytorch = torch.as_tensor(X_test_scaled, dtype=torch.float32)
     with torch.no_grad():
-        predictions_pytorch_scaled = model_pytorch(X_test_pytorch).squeeze().numpy()
-    predictions_pytorch = predictions_pytorch_scaled * y_std + y_mean"""
+        predictions_pytorch = model_pytorch(X_test_pytorch).squeeze().numpy()
 
     # Evaluations
     classification_accuracy_dlfs = np.mean(
         np.argmax(predictions_dlfs.data, axis=1) == y_test_flat
     )
-    """rmse_pytorch = np.sqrt(np.mean((predictions_pytorch - y_test) ** 2))
-    weights_pytorch = model_pytorch.weights.detach().numpy().squeeze() * y_std / X_std
-    bias_pytorch = (
-        y_mean
-        + y_std * model_pytorch.bias.detach().numpy()[0]
-        - np.sum(weights_pytorch * X_mean)
-    )"""
+    classification_accuracy_pytorch = np.mean(
+        np.argmax(prediction_pytorch.data, axis=1) == y_test_flat
+    )
 
     # Results
     print("\nTest results:")
     print("-------------------")
     print(f"DLFS Classification Accuracy: {classification_accuracy_dlfs:.2%}")
     print("-------------------")
-    ## TODO pytorch results
+    print(f"Pytorch Classification Accuracy: {classification_accuracy_pytorch:.2%}")
     print("-------------------")
 
 
