@@ -60,9 +60,9 @@ def main():
     model_dlfs, trainer_dlfs = train_dlfs(
         X=Tensor(X_train_scaled),
         y=Tensor(y_train),
-        epochs=100,
+        epochs=20,
         batch_size=32,
-        learning_rate=0.001,
+        learning_rate=0.01,
     )
 
     # Train the model using PyTorch infra
@@ -87,7 +87,6 @@ def main():
     classification_accuracy_dlfs = np.mean(
         np.argmax(predictions_dlfs.data, axis=1) == y_test_flat
     )
-    rmse_dlfs = np.sqrt(np.mean((predictions_dlfs.data.squeeze() - y_test) ** 2))
     """rmse_pytorch = np.sqrt(np.mean((predictions_pytorch - y_test) ** 2))
     weights_pytorch = model_pytorch.weights.detach().numpy().squeeze() * y_std / X_std
     bias_pytorch = (
@@ -99,9 +98,7 @@ def main():
     # Results
     print("\nTraining results:")
     print("-------------------")
-    print(f"DLFS Classification Accuracy: {classification_accuracy_dlfs}%")
-    print(f"DLFS bias: {bias_dlfs}")
-    print(f"DLFS test RMSE: {rmse_dlfs:.2f}")
+    print(f"DLFS Classification Accuracy: {classification_accuracy_dlfs:.2%}")
     print("-------------------")
     ## TODO pytorch results
     print("-------------------")
