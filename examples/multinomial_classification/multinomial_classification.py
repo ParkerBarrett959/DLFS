@@ -40,7 +40,13 @@ def load_and_split_mnist_dataset():
 
 def main():
     # Load datasets
-    X_train, X_test, y_train, y_test = load_and_split_mnist_dataset()
+    X_train, X_test, y_train_labels, y_test_labels = load_and_split_mnist_dataset()
+
+    # Convert labels to one-hot encodings (0->9)
+    y_train_flat = y_train_labels.ravel().astype(int)
+    y_train = np.eye(10, dtype=np.float32)[y_train_flat]
+    y_test_flat = y_test_labels.ravel().astype(int)
+    y_test = np.eye(10, dtype=np.float32)[y_test_flat]
 
     # Calculate scaling parameters on training data
     X_mean, X_std = X_train.mean(axis=0), X_train.std(axis=0)

@@ -26,7 +26,9 @@ def train(
 
     # model
     model = MultinomialClassification(
-        nin=X.shape[1], nouts=[1], activations=[Activation.RELU]
+        nin=X.shape[1],
+        nouts=[128, 64, 10],
+        activations=[Activation.RELU, Activation.RELU, Activation.SOFTMAX],
     )
 
     # loss
