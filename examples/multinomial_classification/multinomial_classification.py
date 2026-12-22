@@ -51,25 +51,19 @@ def main():
     # Calculate scaling parameters on training data
     X_mean, X_std = X_train.mean(axis=0), X_train.std(axis=0)
     X_std[X_std == 0] = 1
-    y_mean, y_std = y_train.mean(), y_train.std()
 
-    # Scale training data
+    # Scale training and test data
     X_train_scaled = (X_train - X_mean) / X_std
-    y_train_scaled = (y_train - y_mean) / y_std
+    X_test_scaled = (X_test - X_mean) / X_std
 
     # Train the model using DLFS infra
     model_dlfs, trainer_dlfs = train_dlfs(
         X=Tensor(X_train_scaled),
-        y=Tensor(y_train_scaled),
+        y=Tensor(y_train),
         epochs=100,
         batch_size=32,
         learning_rate=0.001,
     )
-
-    # get weights and biases from model in non-scaled units
-    layer = model_dlfs.mlp.layers[0]
-    weights_dlfs = layer.W.data.squeeze() * y_std / X_std
-    bias_dlfs = y_mean + y_std * layer.b.data[0, 0] - np.sum(weights_dlfs * X_mean)
 
     # Train the model using PyTorch infra
     """model_pytorch, trainer_pytorch = train_pytorch(
@@ -80,10 +74,8 @@ def main():
         learning_rate=0.001,
     )"""
 
-    # DLFS scaled test prediction and convert back to original units
-    X_test_scaled = (X_test - X_mean) / X_std
-    predictions_dlfs_scaled = model_dlfs.forward(Tensor(X_test_scaled))
-    predictions_dlfs = predictions_dlfs_scaled * y_std + y_mean
+    # DLFS test predictions
+    predictions_dlfs = model_dlfs.forward(Tensor(X_test_scaled))
 
     # Pytorch prediction and convert back to original units
     """X_test_pytorch = torch.as_tensor(X_test_scaled, dtype=torch.float32)
@@ -92,6 +84,9 @@ def main():
     predictions_pytorch = predictions_pytorch_scaled * y_std + y_mean"""
 
     # Evaluations
+    classification_accuracy_dlfs = np.mean(
+        np.argmax(predictions_dlfs.data, axis=1) == y_test_flat
+    )
     rmse_dlfs = np.sqrt(np.mean((predictions_dlfs.data.squeeze() - y_test) ** 2))
     """rmse_pytorch = np.sqrt(np.mean((predictions_pytorch - y_test) ** 2))
     weights_pytorch = model_pytorch.weights.detach().numpy().squeeze() * y_std / X_std
@@ -104,13 +99,11 @@ def main():
     # Results
     print("\nTraining results:")
     print("-------------------")
-    print(f"DLFS weights: {weights_dlfs}")
+    print(f"DLFS Classification Accuracy: {classification_accuracy_dlfs}%")
     print(f"DLFS bias: {bias_dlfs}")
     print(f"DLFS test RMSE: {rmse_dlfs:.2f}")
     print("-------------------")
-    print(f"PyTorch weights: {weights_pytorch}")
-    print(f"PyTorch bias: {bias_pytorch}")
-    print(f"PyTorch test RMSE: {rmse_pytorch:.2f}")
+    ## TODO pytorch results
     print("-------------------")
 
 

@@ -166,11 +166,12 @@ class Tensor:
         return out
 
     def log(self, eps=1.0e-7) -> "Tensor":
-        out = Tensor(np.log(self.data), (self,))
+        clipped_data = np.clip(self.data, eps, None)
+        out = Tensor(np.log(clipped_data), (self,))
 
         # set backward pass function - clip data to prevent divide by 0
         def _backward():
-            self.grad += out.grad / np.clip(self.data, eps, None)
+            self.grad += out.grad / clipped_data
 
         out._backward = _backward
         return out
