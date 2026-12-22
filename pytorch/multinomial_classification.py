@@ -33,7 +33,7 @@ def train(
 ) -> tuple[MultinomialClassification, Trainer]:
     """Configure and train multinomial classification with PyTorch."""
     features = torch.as_tensor(X, dtype=torch.float32)
-    targets = torch.as_tensor(y, dtype=torch.float32)
+    targets = torch.as_tensor(y, dtype=torch.long)
 
     train_loader = DataLoader(
         TensorDataset(features, targets),

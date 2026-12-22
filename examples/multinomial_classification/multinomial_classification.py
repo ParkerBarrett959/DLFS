@@ -3,7 +3,7 @@ import numpy as np
 import torch
 from DLFS.core import Tensor
 from DLFS.algorithms.multinomial_classification import train as train_dlfs
-from pytorch import train as train_pytorch
+from pytorch import train_multinomial as train_pytorch
 from sklearn.datasets import fetch_openml
 
 # Constant and Parameters
@@ -68,7 +68,7 @@ def main():
     # Train the model using PyTorch infra
     model_pytorch, trainer_pytorch = train_pytorch(
         X=X_train_scaled,
-        y=y_train_scaled,
+        y=y_train_flat,  # expects non one-hot encoded labels as ints
         epochs=20,
         batch_size=32,
         learning_rate=0.01,
@@ -87,7 +87,7 @@ def main():
         np.argmax(predictions_dlfs.data, axis=1) == y_test_flat
     )
     classification_accuracy_pytorch = np.mean(
-        np.argmax(prediction_pytorch.data, axis=1) == y_test_flat
+        np.argmax(predictions_pytorch, axis=1) == y_test_flat
     )
 
     # Results
