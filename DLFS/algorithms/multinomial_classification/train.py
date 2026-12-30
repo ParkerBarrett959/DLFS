@@ -1,6 +1,6 @@
 from typing import List
 import numpy as np
-from DLFS.core import Tensor
+from DLFS.core.engine import Tensor
 from DLFS.core.loss import CrossEntropyLoss
 from DLFS.core.modules import Sequential, Linear, Relu, Softmax
 from DLFS.core.optimizer import SGD

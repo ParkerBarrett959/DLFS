@@ -1,6 +1,6 @@
 import numpy as np
 import torch
-from DLFS.core import Tensor
+from DLFS.core.engine import Tensor
 from DLFS.algorithms.linear_regression import train as train_dlfs
 from pytorch import train as train_pytorch
 
