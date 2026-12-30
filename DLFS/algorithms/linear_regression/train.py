@@ -1,10 +1,11 @@
 from typing import List
 import numpy as np
-from DLFS.core import Trainer, Tensor
+from DLFS.core import Tensor
 from DLFS.core.loss import MSELoss
 from DLFS.core.modules import Linear, Sequential
 from DLFS.core.optimizer import SGD
 from DLFS.core.data import DataLoader, SupervisedLearningDataset
+from DLFS.core.train import Trainer
 from .callbacks import TrainingLogger
 
 

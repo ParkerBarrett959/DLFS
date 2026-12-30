@@ -1,11 +1,11 @@
 from typing import Any, Dict, List
 import numpy as np
-from .data import DataLoader
-from .loss import Loss
-from .modules import Module
-from .optimizer import Optimizer
+from ..data import DataLoader
+from ..loss import Loss
+from ..modules import Module
+from ..optimizer import Optimizer
 from .callbacks import Callback
-from .engine import Tensor
+from ..engine import Tensor
 
 
 class Trainer:
