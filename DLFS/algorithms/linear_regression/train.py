@@ -1,9 +1,9 @@
 from typing import List
 import numpy as np
-from DLFS.core import Trainer, DataLoader, Tensor, Activation
+from DLFS.core import Trainer, DataLoader, Tensor
 from DLFS.core.loss import MSELoss
+from DLFS.core.modules import Linear, Sequential
 from DLFS.core.optimizer import SGD
-from .model import LinearRegression
 from .dataset import LinearRegressionDataset
 from .callbacks import TrainingLogger
 
@@ -24,8 +24,8 @@ def train(
     # loader
     train_loader = DataLoader(dataset=dataset, batch_size=batch_size, shuffle=shuffle)
 
-    # model
-    model = LinearRegression(nin=X.shape[1], nouts=[1], activations=[Activation.NONE])
+    # linear regression network
+    model = Sequential([Linear(X.shape[1], 1)])
 
     # loss
     criterion = MSELoss()

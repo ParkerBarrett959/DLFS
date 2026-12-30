@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
 import numpy as np
-from ..nn import Tensor
+from ..engine import Tensor
 
 
 class Loss(ABC):

@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
 from typing import List
-from ..nn import Tensor
+from ..engine import Tensor
 
 
 class Optimizer(ABC):
