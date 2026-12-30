@@ -47,7 +47,7 @@ def main():
     model_dlfs, trainer_dlfs = train_dlfs(
         X=Tensor(X_train_scaled),
         y=Tensor(y_train_scaled),
-        epochs=100,
+        epochs=20,
         batch_size=32,
         learning_rate=0.001,
     )
@@ -61,7 +61,7 @@ def main():
     model_pytorch, trainer_pytorch = train_pytorch(
         X=X_train_scaled,
         y=y_train_scaled,
-        epochs=100,
+        epochs=20,
         batch_size=32,
         learning_rate=0.001,
     )

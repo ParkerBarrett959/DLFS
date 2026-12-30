@@ -1,6 +1,4 @@
-from .loss import Loss
-from .MSELoss import MSELoss
-from .CrossEntropyLoss import CrossEntropyLoss
+from .loss import Loss, MSELoss, CrossEntropyLoss
 
 __all__ = [
     "Loss",

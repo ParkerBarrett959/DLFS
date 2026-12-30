@@ -1,4 +1,5 @@
 from abc import ABC, abstractmethod
+import numpy as np
 from ..nn import Tensor
 
 
@@ -8,6 +9,7 @@ class Loss(ABC):
     @abstractmethod
     def forward(self, y_pred: Tensor, y_true: Tensor) -> Tensor:
         return self.forward(y_pred, y_true)
+
 
 class MSELoss(Loss):
     """Mean Squared Error Loss Function"""
@@ -24,6 +26,7 @@ class MSELoss(Loss):
         diff = y_pred - y_true
         squared = diff**2
         return np.mean(0.5 * squared.sum() * (1.0 / y_pred.data.size))
+
 
 class CrossEntropyLoss(Loss):
     """Cross-Entropy Loss Function"""
