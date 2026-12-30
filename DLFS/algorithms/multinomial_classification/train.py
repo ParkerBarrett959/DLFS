@@ -1,10 +1,10 @@
 from typing import List
 import numpy as np
-from DLFS.core import Trainer, DataLoader, Tensor
+from DLFS.core import Trainer, Tensor
 from DLFS.core.loss import CrossEntropyLoss
 from DLFS.core.modules import Sequential, Linear, Relu, Softmax
 from DLFS.core.optimizer import SGD
-from .dataset import MultinomialClassificationDataset
+from DLFS.core.data import DataLoader, SupervisedLearningDataset
 from .callbacks import TrainingLogger
 
 
@@ -15,11 +15,11 @@ def train(
     batch_size: int = 16,
     learning_rate: float = 0.01,
     shuffle: bool = True,
-) -> tuple[MultinomialClassification, Trainer]:
+) -> tuple[Module, Trainer]:
     """Configure and execute multinomial classification"""
 
     # dataset
-    dataset = MultinomialClassificationDataset(X, y)
+    dataset = SupervisedLearningDataset(X, y)
 
     # loader
     train_loader = DataLoader(dataset=dataset, batch_size=batch_size, shuffle=shuffle)

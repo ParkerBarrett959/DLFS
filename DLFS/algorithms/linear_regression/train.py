@@ -1,10 +1,10 @@
 from typing import List
 import numpy as np
-from DLFS.core import Trainer, DataLoader, Tensor
+from DLFS.core import Trainer, Tensor
 from DLFS.core.loss import MSELoss
 from DLFS.core.modules import Linear, Sequential
 from DLFS.core.optimizer import SGD
-from .dataset import LinearRegressionDataset
+from DLFS.core.data import DataLoader, SupervisedLearningDataset
 from .callbacks import TrainingLogger
 
 
@@ -15,11 +15,11 @@ def train(
     batch_size: int = 16,
     learning_rate: float = 0.01,
     shuffle: bool = True,
-) -> tuple[LinearRegression, Trainer]:
+) -> tuple[Module, Trainer]:
     """Configure and execute linear regression"""
 
     # dataset
-    dataset = LinearRegressionDataset(X, y)
+    dataset = SupervisedLearningDataset(X, y)
 
     # loader
     train_loader = DataLoader(dataset=dataset, batch_size=batch_size, shuffle=shuffle)

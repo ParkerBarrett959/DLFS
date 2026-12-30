@@ -14,6 +14,7 @@ class Dataset(ABC):
     def __getitem__(self, idx: int) -> Tuple[np.ndarray, np.ndarray]:
         pass
 
+
 class SupervisedLearningDataset(Dataset):
     """Dataset container for supervised learning problems"""
 
