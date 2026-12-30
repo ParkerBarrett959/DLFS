@@ -1,9 +1,9 @@
 from typing import List
 import numpy as np
-from DLFS.core import Trainer, DataLoader, Tensor, Activation
+from DLFS.core import Trainer, DataLoader, Tensor
 from DLFS.core.loss import CrossEntropyLoss
+from DLFS.core.modules import Sequential, Linear, Relu, Softmax
 from DLFS.core.optimizer import SGD
-from .model import MultinomialClassification
 from .dataset import MultinomialClassificationDataset
 from .callbacks import TrainingLogger
 
@@ -25,10 +25,15 @@ def train(
     train_loader = DataLoader(dataset=dataset, batch_size=batch_size, shuffle=shuffle)
 
     # model
-    model = MultinomialClassification(
-        nin=X.shape[1],
-        nouts=[128, 64, 10],
-        activations=[Activation.RELU, Activation.RELU, Activation.SOFTMAX],
+    model = Sequential(
+        [
+            Linear(X.shape[1], 128),
+            Relu(),
+            Linear(128, 64),
+            Relu(),
+            Linear(64, 10),
+            Softmax(),
+        ]
     )
 
     # loss
