@@ -19,6 +19,7 @@ class Optimizer(ABC):
         """Update internal model parameters"""
         pass
 
+
 class SGD(Optimizer):
     """Stochastic gradient descent optimizer"""
 

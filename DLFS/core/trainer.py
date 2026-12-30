@@ -2,7 +2,8 @@ from typing import Any, Dict, List
 import numpy as np
 from .data import DataLoader
 from .loss import Loss
-from .models import Model, Optimizer
+from .models import Model
+from .optimizer import Optimizer
 from .callbacks import Callback
 from .engine import Tensor
 

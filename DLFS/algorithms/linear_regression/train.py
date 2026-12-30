@@ -1,9 +1,9 @@
 from typing import List
 import numpy as np
 from DLFS.core import Trainer, DataLoader, Tensor, Activation
-from .model import LinearRegression
 from DLFS.core.loss import MSELoss
-from .optimizer import SGD
+from DLFS.core.optimizer import SGD
+from .model import LinearRegression
 from .dataset import LinearRegressionDataset
 from .callbacks import TrainingLogger
 
