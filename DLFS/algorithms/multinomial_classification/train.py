@@ -1,8 +1,8 @@
 from typing import List
 import numpy as np
 from DLFS.core import Trainer, DataLoader, Tensor, Activation
+from DLFS.core.loss import CrossEntropyLoss
 from .model import MultinomialClassification
-from .loss import CrossEntropyLoss
 from .optimizer import SGD
 from .dataset import MultinomialClassificationDataset
 from .callbacks import TrainingLogger

@@ -1,7 +1,8 @@
 from typing import Any, Dict, List
 import numpy as np
 from .data import DataLoader
-from .models import Model, Loss, Optimizer
+from .loss import Loss
+from .models import Model, Optimizer
 from .callbacks import Callback
 from .engine import Tensor
 

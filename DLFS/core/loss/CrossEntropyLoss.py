@@ -1,6 +1,6 @@
-from typing import List
 import numpy as np
-from DLFS.core import Loss, Tensor
+from ..engine import Tensor
+from .loss import Loss
 
 
 class CrossEntropyLoss(Loss):

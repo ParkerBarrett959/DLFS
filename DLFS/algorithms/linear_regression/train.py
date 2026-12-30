@@ -2,7 +2,7 @@ from typing import List
 import numpy as np
 from DLFS.core import Trainer, DataLoader, Tensor, Activation
 from .model import LinearRegression
-from .loss import MSELoss
+from DLFS.core.loss import MSELoss
 from .optimizer import SGD
 from .dataset import LinearRegressionDataset
 from .callbacks import TrainingLogger
