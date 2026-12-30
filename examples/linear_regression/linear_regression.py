@@ -52,10 +52,10 @@ def main():
         learning_rate=0.001,
     )
 
-    # get weightds and biases from model in non-scaled units
-    layer = model_dlfs.mlp.layers[0]
-    weights_dlfs = layer.W.data.squeeze() * y_std / X_std
-    bias_dlfs = y_mean + y_std * layer.b.data[0, 0] - np.sum(weights_dlfs * X_mean)
+    # get weights and biases from model in non-scaled units
+    params = model_dlfs.parameters()
+    weights_dlfs = params[0].data.squeeze() * y_std / X_std
+    bias_dlfs = y_mean + y_std * params[1].data[0, 0] - np.sum(weights_dlfs * X_mean)
 
     # Train the model using PyTorch infra
     model_pytorch, trainer_pytorch = train_pytorch(
