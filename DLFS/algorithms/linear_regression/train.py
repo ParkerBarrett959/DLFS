@@ -5,8 +5,7 @@ from DLFS.core.loss import MSELoss
 from DLFS.core.modules import Linear, Sequential
 from DLFS.core.optimizer import SGD
 from DLFS.core.data import DataLoader, SupervisedLearningDataset
-from DLFS.core.train import Trainer
-from .callbacks import TrainingLogger
+from DLFS.core.train import Trainer, SimpleLogger
 
 
 def train(
@@ -35,7 +34,7 @@ def train(
     optimizer = SGD(parameters=model.parameters(), lr=learning_rate)
 
     # callbacks
-    callbacks = [TrainingLogger()]
+    callbacks = [SimpleLogger()]
 
     # trainer
     trainer = Trainer(

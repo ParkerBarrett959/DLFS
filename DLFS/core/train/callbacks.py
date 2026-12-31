@@ -26,6 +26,7 @@ class Callback(ABC):
     def on_train_end(self, trainer: "Trainer") -> None:
         pass
 
+
 class SimpleLogger(Callback):
     """Log training progress"""
 
