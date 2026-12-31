@@ -2,7 +2,7 @@ from pathlib import Path
 import numpy as np
 import torch
 from DLFS.core.engine import Tensor
-from DLFS.algorithms.multinomial_classification import train as train_dlfs
+from .train import train as train_dlfs
 from pytorch import train_multinomial as train_pytorch
 from sklearn.datasets import fetch_openml
 
