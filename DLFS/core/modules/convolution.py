@@ -1,7 +1,7 @@
 import numpy as np
 from ..engine import Tensor
 from .module import Module
-from ..utils import im2col
+from ..utils.im2col import im2col
 
 
 class Conv2d(Module):
@@ -20,11 +20,13 @@ class Conv2d(Module):
         # bias is a scalar per output channel
         self.W = Tensor(
             np.random.randn(channels_out, channels_in, kernel_size, kernel_size)
-            * np.sqrt(2.0 / nin)
+            * np.sqrt(2.0 / (channels_in * kernel_size * kernel_size))
         )
-        self.b = Tensor(np.zeros((1, nout)))
+        self.b = Tensor(np.zeros((1, channels_out)))
 
         # set convolution parameters
+        self.channels_in = channels_in
+        self.channels_out = channels_out
         self.kernel_size = kernel_size
         self.stride = stride
         self.padding = padding

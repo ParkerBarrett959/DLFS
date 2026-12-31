@@ -3,9 +3,9 @@ import numpy as np
 from numpy.lib.stride_tricks import as_strided
 
 
-def im2col(X: Tensor, kernel_size: int, stride: int=1, padding: int=0) -> Tensor:
+def im2col(X: Tensor, kernel_size: int, stride: int = 1, padding: int = 0) -> Tensor:
     """Unroll BCHW image patches to (B, C * kernel_size**2, H_out * W_out)."""
-    
+
     # grab underlying data and validate shape
     X_data = X.data
     if X_data.ndim != 4:
@@ -70,5 +70,6 @@ def im2col(X: Tensor, kernel_size: int, stride: int=1, padding: int=0) -> Tensor
             X.grad += grad_padded[:, :, padding:-padding, padding:-padding]
         else:
             X.grad += grad_padded
+
     out._backward = _backward
     return out
