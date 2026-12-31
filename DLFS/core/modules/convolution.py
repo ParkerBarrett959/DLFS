@@ -1,7 +1,7 @@
 import numpy as np
 from ..engine import Tensor
 from .module import Module
-from ..utils.im2col import im2col
+from ...utils.im2col import im2col
 
 
 class Conv2d(Module):
