@@ -37,8 +37,12 @@ class Conv2d(Module):
             X, kernel_size=self.kernel_size, padding=self.padding, stride=self.stride
         )
         batch_size, _, locations = X_unfolded.data.shape
-        H_out = (X.data.shape[2] + 2 * self.padding - self.kernel_size) // self.stride + 1
-        W_out = (X.data.shape[3] + 2 * self.padding - self.kernel_size) // self.stride + 1
+        H_out = (
+            X.data.shape[2] + 2 * self.padding - self.kernel_size
+        ) // self.stride + 1
+        W_out = (
+            X.data.shape[3] + 2 * self.padding - self.kernel_size
+        ) // self.stride + 1
 
         # flatten kernels where each row in matrix is a kernel
         weights = self.W.data.reshape(self.channels_out, -1)
@@ -55,7 +59,7 @@ class Conv2d(Module):
         )
 
         # backward pass function
-         def _backward():
+        def _backward():
             grad = output.grad.reshape(batch_size, self.channels_out, locations)
 
             patches.grad += np.einsum("oc,nol->ncl", weights, grad)
@@ -63,6 +67,7 @@ class Conv2d(Module):
                 self.W.shape
             )
             self.b.grad += grad.sum(axis=(0, 2), keepdims=False).reshape(1, -1)
+
         output._backward = _backward
         return output
 
