@@ -36,7 +36,6 @@ The goal is to implement every example both from-scratch and using a Pytorch imp
 The following list contains the list of outstanding items to include when building out this repository. It is loosely ordered, though implementation may follow in a different sequence.
 
 ### Core Features
-- Convolutional Layers
 - Recurrent Layers
 - Pooling Layers
 - Residual Connections
